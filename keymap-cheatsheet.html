@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hack59 键位速查</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+  :root{
+    --ground:#E4E4E1;
+    --panel:#EEEEEB;
+    --cap:#F4F4F1;
+    --cap-front:#E2E2DD;
+    --cap-mod:#D9D9D4;
+    --cap-mod-front:#CACAC4;
+    --edge:#BFBFB8;
+    --hi:#FFFFFF;
+    --ink:#232327;
+    --ink-2:#55555C;
+    --ink-3:#84848C;
+    --accent:#1C5C75;
+    --accent-soft:#D7E6EC;
+    --mouse:#6B4A86;
+    --mouse-soft:#E4DCEC;
+    --danger:#A0332A;
+    --danger-soft:#EEDCD8;
+    --rule:#C9C9C3;
+    --blocker:#D2D2CC;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#151516;
+      --panel:#1D1D1F;
+      --cap:#2E2E31;
+      --cap-front:#242427;
+      --cap-mod:#26262A;
+      --cap-mod-front:#1E1E21;
+      --edge:#3B3B40;
+      --hi:#414146;
+      --ink:#D2D0CA;
+      --ink-2:#95938D;
+      --ink-3:#6E6C68;
+      --accent:#79BAD1;
+      --accent-soft:#1B333C;
+      --mouse:#B79AD0;
+      --mouse-soft:#2C2338;
+      --danger:#E28376;
+      --danger-soft:#3A2320;
+      --rule:#333338;
+      --blocker:#202023;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#151516;
+    --panel:#1D1D1F;
+    --cap:#2E2E31;
+    --cap-front:#242427;
+    --cap-mod:#26262A;
+    --cap-mod-front:#1E1E21;
+    --edge:#3B3B40;
+    --hi:#414146;
+    --ink:#D2D0CA;
+    --ink-2:#95938D;
+    --ink-3:#6E6C68;
+    --accent:#79BAD1;
+    --accent-soft:#1B333C;
+    --mouse:#B79AD0;
+    --mouse-soft:#2C2338;
+    --danger:#E28376;
+    --danger-soft:#3A2320;
+    --rule:#333338;
+    --blocker:#202023;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--ink);
+    font-family:"IBM Plex Sans","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:1000px;
+    margin:0 auto;
+    padding:clamp(28px,5vw,64px) clamp(16px,4vw,40px) 72px;
+    display:flex;
+    flex-direction:column;
+    gap:clamp(36px,5vw,58px);
+  }
+
+  .head{display:flex;flex-direction:column;gap:14px}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-3);margin:0;
+  }
+  h1{
+    font-family:Archivo,"PingFang SC",system-ui,sans-serif;
+    font-stretch:122%;font-weight:700;
+    font-size:clamp(34px,6.4vw,58px);
+    line-height:1.02;letter-spacing:-.015em;margin:0;text-wrap:balance;
+  }
+  .lede{margin:0;max-width:58ch;color:var(--ink-2);font-size:15px}
+  .chips{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .chips li{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.02em;
+    padding:4px 10px;border:1px solid var(--rule);border-radius:2px;
+    color:var(--ink-2);background:var(--panel);
+  }
+  .chips li.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+  .chips li.mo{color:var(--mouse);border-color:var(--mouse);background:var(--mouse-soft)}
+
+  .sec{display:flex;flex-direction:column;gap:18px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:9px}
+  .sec-head h2{
+    font-family:Archivo,"PingFang SC",system-ui,sans-serif;
+    font-stretch:112%;font-weight:600;font-size:19px;letter-spacing:.01em;margin:0;
+  }
+  .sec-head span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);letter-spacing:.06em;margin-left:auto;text-align:right}
+
+  .board-scroll{overflow-x:auto;padding-bottom:6px}
+  .board{
+    --u:clamp(40px,5.3vw,54px);
+    --gap:4px;
+    min-width:calc(15 * 40px);
+    width:calc(15 * var(--u));
+    display:flex;flex-direction:column;gap:var(--gap);
+    padding:calc(var(--u)*0.28);
+    background:var(--panel);
+    border:1px solid var(--rule);
+    border-radius:7px;
+  }
+  .row{display:flex;gap:var(--gap)}
+
+  .k{
+    width:calc(var(--u) * var(--w,1) - var(--gap));
+    height:calc(var(--u)*1.06);
+    background:var(--cap);
+    border:1px solid var(--edge);
+    border-radius:4px 4px 5px 5px;
+    box-shadow:inset 0 1px 0 var(--hi);
+    display:flex;flex-direction:column;justify-content:space-between;
+    overflow:hidden;transition:transform .12s ease;
+  }
+  .k:hover{transform:translateY(-1px)}
+  .k .top{
+    font-size:calc(var(--u)*0.26);line-height:1.05;
+    padding:calc(var(--u)*0.12) calc(var(--u)*0.13) 0;
+    font-weight:500;letter-spacing:.01em;white-space:nowrap;
+  }
+  .k .front{
+    font-family:"IBM Plex Mono","PingFang SC",monospace;
+    font-size:calc(var(--u)*0.185);line-height:1.25;
+    padding:calc(var(--u)*0.05) calc(var(--u)*0.12) calc(var(--u)*0.07);
+    background:var(--cap-front);border-top:1px solid var(--edge);
+    color:var(--ink-3);white-space:nowrap;overflow:hidden;
+  }
+  .k.mod{background:var(--cap-mod)}
+  .k.mod .front{background:var(--cap-mod-front)}
+  .k.mod .top{font-size:calc(var(--u)*0.215);color:var(--ink-2)}
+  .k.new{border-color:var(--accent)}
+  .k.new .front{color:var(--accent);background:var(--accent-soft);font-weight:500}
+  .k .front.empty{color:transparent}
+
+  /* 鼠标层配色 */
+  .board.mouse .k.act{border-color:var(--mouse)}
+  .board.mouse .k.act .front{color:var(--mouse);background:var(--mouse-soft);font-weight:500}
+  .board.mouse .k:not(.act) .top{color:var(--ink-3);font-weight:400}
+  .board.mouse .k.exit{border-color:var(--danger)}
+  .board.mouse .k.exit .front{color:var(--danger);background:var(--danger-soft);font-weight:500}
+
+  .blocker{
+    width:calc(var(--u) * var(--w,1) - var(--gap));
+    height:calc(var(--u)*1.06);border-radius:4px;
+    background:repeating-linear-gradient(135deg,var(--blocker) 0 5px,transparent 5px 10px);
+    border:1px dashed var(--edge);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"IBM Plex Mono",monospace;font-size:calc(var(--u)*0.19);color:var(--ink-3);
+  }
+
+  .board-note{margin:0;font-size:14px;color:var(--ink-2);max-width:64ch;border-left:2px solid var(--danger);padding-left:14px}
+  .board-note.calm{border-left-color:var(--mouse)}
+  .board-note strong{color:var(--ink);font-weight:600}
+
+  .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:var(--ink-3);font-family:"IBM Plex Mono",monospace}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .sw{width:13px;height:13px;border-radius:3px;border:1px solid var(--edge);display:inline-block}
+  .sw.a{background:var(--cap)}
+  .sw.b{background:var(--accent-soft);border-color:var(--accent)}
+  .sw.m{background:var(--mouse-soft);border-color:var(--mouse)}
+  .sw.c{background:var(--danger-soft);border-color:var(--danger)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:16px}
+  .card{
+    background:var(--panel);border:1px solid var(--rule);border-radius:5px;
+    padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px;
+  }
+  .card h3{
+    margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    font-family:"IBM Plex Mono",monospace;color:var(--accent);
+  }
+  .card.mo h3{color:var(--mouse)}
+  .card dl{margin:0;display:flex;flex-direction:column;gap:9px}
+  .card .line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+  .card dt{font-size:14px;color:var(--ink)}
+  .card dd{margin:0;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+
+  kbd{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;line-height:1;
+    padding:5px 7px;background:var(--cap);
+    border:1px solid var(--edge);border-bottom-width:2px;border-radius:3px;
+    color:var(--ink);white-space:nowrap;
+  }
+  kbd.hold{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  kbd.mo{background:var(--mouse-soft);border-color:var(--mouse);color:var(--mouse)}
+  .plus{color:var(--ink-3);font-size:11px}
+
+  .safety{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .note{border:1px solid var(--rule);border-radius:5px;padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--panel)}
+  .note h3{margin:0;font-size:14px;font-weight:600}
+  .note p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .note ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2);display:flex;flex-direction:column;gap:5px}
+  code{
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+    background:var(--ground);border:1px solid var(--rule);border-radius:3px;
+    padding:1px 5px;color:var(--ink);overflow-wrap:anywhere;
+  }
+
+  footer{
+    border-top:1px solid var(--rule);padding-top:16px;
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-3);
+    display:flex;flex-wrap:wrap;gap:10px 24px;
+  }
+
+  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+
+</head>
+<body>
+<div class="page">
+
+  <header class="head">
+    <p class="eyebrow">EPOMAKER Hack59 · 59 键 · HHKB 布局</p>
+    <h1>Mac 键位速查</h1>
+    <p class="lede">出厂固件把左 Ctrl 分配在了一个没有轴的坐标上。这份键位把 Ctrl 挪回 Caps、方向键放到 WASD，并腾出一整层做键盘鼠标。键帽正面那行小字就是 Fn 层。</p>
+    <ul class="chips">
+      <li class="on">Ctrl 在 Caps</li>
+      <li class="on">方向键 WASD</li>
+      <li class="mo">独立鼠标层</li>
+      <li>Windows 层保持出厂</li>
+      <li>2026-08-31</li>
+    </ul>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>打字层 + Fn 层</h2>
+      <span>键面 = 直接按 · 正面小字 = 按住 Fn</span>
+    </div>
+
+    <div class="legend">
+      <span><i class="sw a"></i>出厂保留</span>
+      <span><i class="sw b"></i>本次改动</span>
+    </div>
+
+    <div class="board-scroll">
+      <div class="board" role="img" aria-label="Hack59 打字层与 Fn 层键位图">
+
+        <div class="row">
+          <div class="k"><span class="top">esc</span><span class="front">` ~</span></div>
+          <div class="k"><span class="top">1</span><span class="front">F1</span></div>
+          <div class="k"><span class="top">2</span><span class="front">F2</span></div>
+          <div class="k"><span class="top">3</span><span class="front">F3</span></div>
+          <div class="k"><span class="top">4</span><span class="front">F4</span></div>
+          <div class="k"><span class="top">5</span><span class="front">F5</span></div>
+          <div class="k"><span class="top">6</span><span class="front">F6</span></div>
+          <div class="k"><span class="top">7</span><span class="front">F7</span></div>
+          <div class="k"><span class="top">8</span><span class="front">F8</span></div>
+          <div class="k"><span class="top">9</span><span class="front">F9</span></div>
+          <div class="k"><span class="top">0</span><span class="front">F10</span></div>
+          <div class="k"><span class="top">-</span><span class="front">F11</span></div>
+          <div class="k"><span class="top">=</span><span class="front">F12</span></div>
+          <div class="k mod new" style="--w:2"><span class="top">⌫ delete</span><span class="front">⌦ 前删除</span></div>
+        </div>
+
+        <div class="row">
+          <div class="k mod" style="--w:1.5"><span class="top">tab</span><span class="front">logo</span></div>
+          <div class="k"><span class="top">Q</span><span class="front">蓝牙1</span></div>
+          <div class="k new"><span class="top">W</span><span class="front">↑</span></div>
+          <div class="k"><span class="top">E</span><span class="front">蓝牙3</span></div>
+          <div class="k"><span class="top">R</span><span class="front">2.4G</span></div>
+          <div class="k"><span class="top">T</span><span class="front">F13</span></div>
+          <div class="k"><span class="top">Y</span><span class="front">F14</span></div>
+          <div class="k"><span class="top">U</span><span class="front">F15</span></div>
+          <div class="k"><span class="top">I</span><span class="front">Win</span></div>
+          <div class="k"><span class="top">O</span><span class="front">Mac</span></div>
+          <div class="k new"><span class="top">P</span><span class="front">背光</span></div>
+          <div class="k"><span class="top">[</span><span class="front">速度−</span></div>
+          <div class="k"><span class="top">]</span><span class="front">速度+</span></div>
+          <div class="k mod" style="--w:1.5"><span class="top">\</span><span class="front">灯效</span></div>
+        </div>
+
+        <div class="row">
+          <div class="k mod new" style="--w:1.75"><span class="top">⌃ control</span><span class="front">轻点 = caps</span></div>
+          <div class="k new"><span class="top">A</span><span class="front">←</span></div>
+          <div class="k new"><span class="top">S</span><span class="front">↓</span></div>
+          <div class="k new"><span class="top">D</span><span class="front">→</span></div>
+          <div class="k"><span class="top">F</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">G</span><span class="front">ins</span></div>
+          <div class="k"><span class="top">H</span><span class="front">home</span></div>
+          <div class="k"><span class="top">J</span><span class="front">pgup</span></div>
+          <div class="k new"><span class="top">K</span><span class="front">亮度−</span></div>
+          <div class="k new"><span class="top">L</span><span class="front">亮度+</span></div>
+          <div class="k"><span class="top">;</span><span class="front">色相−</span></div>
+          <div class="k"><span class="top">'</span><span class="front">色相+</span></div>
+          <div class="k mod" style="--w:2.25"><span class="top">return</span><span class="front empty">·</span></div>
+        </div>
+
+        <div class="row">
+          <div class="k mod" style="--w:2.25"><span class="top">⇧ shift</span><span class="front">色相</span></div>
+          <div class="k new"><span class="top">Z</span><span class="front">鼠标层</span></div>
+          <div class="k"><span class="top">X</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">C</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">V</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">B</span><span class="front">⌦</span></div>
+          <div class="k"><span class="top">N</span><span class="front">end</span></div>
+          <div class="k"><span class="top">M</span><span class="front">pgdn</span></div>
+          <div class="k new"><span class="top">,</span><span class="front">桌面←</span></div>
+          <div class="k new"><span class="top">.</span><span class="front">桌面→</span></div>
+          <div class="k"><span class="top">/</span><span class="front empty">·</span></div>
+          <div class="k mod" style="--w:1.75"><span class="top">⇧ shift</span><span class="front">电量</span></div>
+          <div class="k mod"><span class="top">fn</span><span class="front empty">·</span></div>
+        </div>
+
+        <div class="row">
+          <div class="blocker" style="--w:1.5">无轴</div>
+          <div class="k mod" style="--w:1.25"><span class="top">⌥</span><span class="front empty">·</span></div>
+          <div class="k mod" style="--w:1.25"><span class="top">⌘</span><span class="front empty">·</span></div>
+          <div class="k new" style="--w:7"><span class="top">space</span><span class="front">普通空格（恢复出厂已拆除）</span></div>
+          <div class="k mod" style="--w:1.25"><span class="top">⌘</span><span class="front">F/媒体</span></div>
+          <div class="k mod" style="--w:1.25"><span class="top">⌥</span><span class="front empty">·</span></div>
+          <div class="blocker" style="--w:1.5">无轴</div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="board-note">底排两端各有一块 1.5u 挡块。出厂固件把 <strong>左 Ctrl</strong>（矩阵 <code>[5,0]</code>）和<strong>菜单键</strong>（<code>[5,12]</code>）分配在这两个坐标上，而那里根本没有轴 —— 这就是这块键盘"没有 Ctrl"的全部原因。61 键的固件，配了 59 键的壳。</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>鼠标层</h2>
+      <span>Fn + Z 进入 · Esc 退出</span>
+    </div>
+
+    <div class="legend">
+      <span><i class="sw m"></i>鼠标功能</span>
+      <span><i class="sw c"></i>退出</span>
+      <span><i class="sw a"></i>透传（照常打字、Cmd / Shift / Ctrl 都还在）</span>
+    </div>
+
+    <div class="board-scroll">
+      <div class="board mouse" role="img" aria-label="Hack59 鼠标层键位图">
+
+        <div class="row">
+          <div class="k exit"><span class="top">esc</span><span class="front">退出</span></div>
+          <div class="k"><span class="top">1</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">2</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">3</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">4</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">5</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">6</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">7</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">8</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">9</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">0</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">-</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">=</span><span class="front empty">·</span></div>
+          <div class="k mod" style="--w:2"><span class="top">⌫</span><span class="front empty">·</span></div>
+        </div>
+
+        <div class="row">
+          <div class="k mod" style="--w:1.5"><span class="top">tab</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">Q</span><span class="front empty">·</span></div>
+          <div class="k act"><span class="top">W</span><span class="front">光标↑</span></div>
+          <div class="k"><span class="top">E</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">R</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">T</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">Y</span><span class="front empty">·</span></div>
+          <div class="k act"><span class="top">U</span><span class="front">滚轮↑</span></div>
+          <div class="k"><span class="top">I</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">O</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">P</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">[</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">]</span><span class="front empty">·</span></div>
+          <div class="k mod" style="--w:1.5"><span class="top">\</span><span class="front empty">·</span></div>
+        </div>
+
+        <div class="row">
+          <div class="k mod" style="--w:1.75"><span class="top">⌃ control</span><span class="front empty">·</span></div>
+          <div class="k act"><span class="top">A</span><span class="front">光标←</span></div>
+          <div class="k act"><span class="top">S</span><span class="front">光标↓</span></div>
+          <div class="k act"><span class="top">D</span><span class="front">光标→</span></div>
+          <div class="k"><span class="top">F</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">G</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">H</span><span class="front empty">·</span></div>
+          <div class="k act"><span class="top">J</span><span class="front">左键</span></div>
+          <div class="k act"><span class="top">K</span><span class="front">中键</span></div>
+          <div class="k act"><span class="top">L</span><span class="front">右键</span></div>
+          <div class="k act"><span class="top">;</span><span class="front">慢速</span></div>
+          <div class="k act"><span class="top">'</span><span class="front">快速</span></div>
+          <div class="k mod" style="--w:2.25"><span class="top">return</span><span class="front empty">·</span></div>
+        </div>
+
+        <div class="row">
+          <div class="k mod" style="--w:2.25"><span class="top">⇧ shift</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">Z</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">X</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">C</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">V</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">B</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">N</span><span class="front empty">·</span></div>
+          <div class="k act"><span class="top">M</span><span class="front">滚轮↓</span></div>
+          <div class="k"><span class="top">,</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">.</span><span class="front empty">·</span></div>
+          <div class="k"><span class="top">/</span><span class="front empty">·</span></div>
+          <div class="k mod" style="--w:1.75"><span class="top">⇧ shift</span><span class="front empty">·</span></div>
+          <div class="k mod"><span class="top">fn</span><span class="front empty">·</span></div>
+        </div>
+
+        <div class="row">
+          <div class="blocker" style="--w:1.5">无轴</div>
+          <div class="k mod" style="--w:1.25"><span class="top">⌥</span><span class="front empty">·</span></div>
+          <div class="k mod" style="--w:1.25"><span class="top">⌘</span><span class="front empty">·</span></div>
+          <div class="k act" style="--w:7"><span class="top">space</span><span class="front">左键</span></div>
+          <div class="k mod" style="--w:1.25"><span class="top">⌘</span><span class="front empty">·</span></div>
+          <div class="k mod" style="--w:1.25"><span class="top">⌥</span><span class="front empty">·</span></div>
+          <div class="blocker" style="--w:1.5">无轴</div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="board-note calm"><strong>单手拖拽</strong>：左拇指按住空格（左键）+ 左手 WASD 推光标，右手完全不用参与。<br><strong>速度</strong>：默认速度是固件编译时写死的，VIA 调不了；右手小指按住 <code>;</code> 微调、按住 <code>'</code> 加速，这是唯一的调速手段。</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>高频操作</h2>
+      <span>蓝底 = 按住不放</span>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <h3>Ctrl 组合</h3>
+        <dl>
+          <div class="line"><dt>光标到行首 / 行尾</dt><dd><kbd class="hold">按住 Caps</kbd><span class="plus">+</span><kbd>A</kbd><span class="plus">/</span><kbd>E</kbd></dd></div>
+          <div class="line"><dt>删掉光标右边一个字</dt><dd><kbd class="hold">按住 Caps</kbd><span class="plus">+</span><kbd>D</kbd></dd></div>
+          <div class="line"><dt>关闭当前标签页</dt><dd><kbd class="hold">按住 Caps</kbd><span class="plus">+</span><kbd>W</kbd></dd></div>
+          <div class="line"><dt>开关微信</dt><dd><kbd>⌘</kbd><span class="plus">+</span><kbd class="hold">按住 Caps</kbd><span class="plus">+</span><kbd>W</kbd></dd></div>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>方向与导航</h3>
+        <dl>
+          <div class="line"><dt>← ↓ ↑ →</dt><dd><kbd class="hold">Fn</kbd><span class="plus">+</span><kbd>A</kbd><kbd>S</kbd><kbd>W</kbd><kbd>D</kbd></dd></div>
+          <div class="line"><dt>行首 / 行尾（Home·End）</dt><dd><kbd class="hold">Fn</kbd><span class="plus">+</span><kbd>H</kbd><span class="plus">/</span><kbd>N</kbd></dd></div>
+          <div class="line"><dt>翻页（PgUp·PgDn）</dt><dd><kbd class="hold">Fn</kbd><span class="plus">+</span><kbd>J</kbd><span class="plus">/</span><kbd>M</kbd></dd></div>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>窗口与桌面</h3>
+        <dl>
+          <div class="line"><dt>上一个 / 下一个桌面</dt><dd><kbd class="hold">Fn</kbd><span class="plus">+</span><kbd>,</kbd><span class="plus">/</span><kbd>.</kbd></dd></div>
+          <div class="line"><dt>调度中心</dt><dd><kbd class="hold">按住 Caps</kbd><span class="plus">+</span><kbd class="hold">Fn</kbd><span class="plus">+</span><kbd>W</kbd></dd></div>
+          <div class="line"><dt>调度中心（媒体键模式）</dt><dd><kbd class="hold">Fn</kbd><span class="plus">+</span><kbd>3</kbd></dd></div>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>输入与删除</h3>
+        <dl>
+          <div class="line"><dt>中英切换 / 大写锁定</dt><dd><kbd>轻点 Caps</kbd></dd></div>
+          <div class="line"><dt>前删除（删右边）</dt><dd><kbd class="hold">Fn</kbd><span class="plus">+</span><kbd>⌫</kbd><span class="plus">或</span><kbd>B</kbd></dd></div>
+          <div class="line"><dt>打出 ` 和 ~</dt><dd><kbd class="hold">Fn</kbd><span class="plus">+</span><kbd>esc</kbd></dd></div>
+          <div class="line"><dt>数字排切 F 键 / 媒体键</dt><dd><kbd class="hold">Fn</kbd><span class="plus">+</span><kbd>右 ⌘</kbd></dd></div>
+        </dl>
+      </div>
+
+      <div class="card mo">
+        <h3>键盘当鼠标</h3>
+        <dl>
+          <div class="line"><dt>进入 / 退出</dt><dd><kbd class="mo">Fn</kbd><span class="plus">+</span><kbd class="mo">Z</kbd><span class="plus">·</span><kbd>Esc</kbd></dd></div>
+          <div class="line"><dt>移动光标</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dd></div>
+          <div class="line"><dt>左 / 中 / 右键</dt><dd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></dd></div>
+          <div class="line"><dt>拖拽</dt><dd><kbd class="mo">按住空格</kbd><span class="plus">+</span><kbd>WASD</kbd></dd></div>
+        </dl>
+      </div>
+
+      <div class="card mo">
+        <h3>连接与配对</h3>
+        <dl>
+          <div class="line"><dt>重新配对蓝牙</dt><dd><kbd class="hold">长按 Fn+Q</kbd><span class="plus">3 秒</span></dd></div>
+          <div class="line"><dt>切回已配对设备</dt><dd><kbd class="hold">短按 Fn+Q</kbd></dd></div>
+          <div class="line"><dt>2.4G 对码</dt><dd><kbd class="hold">长按 Fn+R</kbd><span class="plus">3 秒</span></dd></div>
+          <div class="line"><dt>查电量</dt><dd><kbd class="hold">Fn</kbd><span class="plus">+</span><kbd>右 ⇧</kbd></dd></div>
+        </dl>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>模式与救急</h2>
+      <span>改动只在 Mac 层生效</span>
+    </div>
+    <div class="safety">
+
+      <div class="note">
+        <h3>Mac 模式 / Windows 模式</h3>
+        <p><kbd class="hold">Fn</kbd> + <kbd>O</kbd> 切到 Mac，<kbd class="hold">Fn</kbd> + <kbd>I</kbd> 切回 Windows。这块键盘没有模式拨钮（侧面那个拨钮是 BT / 2.4G / USB 的连接方式，不是系统模式）。上面这套键位只写进了 Mac 的两层。</p>
+      </div>
+
+      <div class="note">
+        <h3>换设备配对</h3>
+        <ol>
+          <li>先确认侧面拨钮在 <strong>BT</strong> 档</li>
+          <li>长按 <kbd class="hold">Fn+Q</kbd> 三秒，指示灯快闪</li>
+          <li>在新设备蓝牙列表里选 <code>EPOMAKER Hack59-1</code></li>
+          <li>指示灯常亮即配对成功</li>
+        </ol>
+        <p>蓝牙通道 2 让位给了方向键 ↑，通道 3 在 <kbd>Fn+E</kbd>。</p>
+      </div>
+
+      <div class="note">
+        <h3>恢复出厂已经拆掉了</h3>
+        <p>原来 <kbd>Fn+空格</kbd> 会清空 EEPROM —— 那不是重置连接，是把四层键位、宏、灯光全部打回固件出厂状态。7u 空格误触代价太大，现在它就是个普通空格，键盘上已经没有任何入口能触发它。</p>
+      </div>
+
+      <div class="note">
+        <h3>回退</h3>
+        <p>VIA →「键位配置」→「保存 + 加载」→「加载」：<br>回到没有鼠标层的版本选 <code>hack59-mac.layout.json</code>；<br>回到出厂键位选 <code>backup/2026-08-28-原始键位-出厂.layout.json</code></p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>EPOMAKER Hack59 · 0x36B0 / 0x301E</span>
+    <span>layer 1 = Mac 打字层 · layer 2 = 鼠标层 · layer 3 = Mac Fn 层</span>
+    <span>~/Desktop/Hack59-keymap/</span>
+  </footer>
+
+</div>
+</body>
+</html>

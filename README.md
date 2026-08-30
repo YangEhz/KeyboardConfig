@@ -1,0 +1,101 @@
+# KeyboardConfig
+
+个人键盘的 VIA 键位配置与说明。目前收录：**EPOMAKER Hack59**（59 键 HHKB 布局），改造目标是贴合 macOS 原生操作。
+
+> 速查卡：打开 [`keymap-cheatsheet.html`](keymap-cheatsheet.html)，里面是三张键盘图（打字层 / Fn 层 / 鼠标层）。
+
+## 文件说明
+
+| 文件 | 说明 |
+|---|---|
+| **`hack59-mac-with-mouse.layout.json`** | **⭐ 当前使用**：Mac 键位 + 独立鼠标层 |
+| `hack59-mac-no-mouse.layout.json` | 上一版：只有 Mac 键位，没有鼠标层 |
+| `hack59-mac-caps-unchanged.layout.json` | 备用：Caps 位保持出厂（VIA 不认 mod-tap 写法时用） |
+| `keymap-cheatsheet.html` | 键位速查卡，浏览器打开 |
+| `factory/factory-default.layout.json` | **出厂键位，回退用** |
+| `factory/factory-keymap-snapshot.md` | 出厂四层键位的可读对照表 |
+| `factory/via-keyboard-definition.json` | VIA 键盘定义文件（描述设备与物理布局，**不含键位**） |
+| `factory/hack59-manual.pdf` | 官方说明书 |
+
+## 怎么用
+
+VIA →「键位配置」→ 左侧菜单最下面「保存 + 加载」→「加载」→ 选对应的 `.layout.json`。
+
+加载后按 **`Fn+O`** 切到 Mac 模式，否则键盘停在 Windows 层，改动看不出来。
+
+---
+
+## 根因：为什么这块键盘没有 Ctrl
+
+Epomaker 官方固件的按键宏 `LAYOUT_tkl_ansi` 有 **61 个位置**，而 Hack59 只有 **59 颗键**。多出来的两个矩阵坐标被分配了真实键码，但物理上是挡块，没有轴：
+
+- `[5,0]` = `KC_LCTL` ← **左 Ctrl 焊在了不存在的键上**
+- `[5,12]` = `KC_APP`
+
+Caps 位的厂商自定义键 `CAP_CTRL`（说明书写「短按大小写切换，长按为 CTRL 键切换」）**实测长按并不是 Ctrl，只是开大写锁定**，所以换成了标准 mod-tap。
+
+## 关键事实
+
+- 层结构：`layer 0` = Windows 基础层（Fn = `MO(2)`），`layer 1` = Mac 基础层（Fn = `MO(3)`），`layer 2` = **已征用为鼠标层**，`layer 3` = Mac Fn 层
+- 模式切换：**`Fn+I` = Windows，`Fn+O` = Mac**。侧面那个拨钮是 BT / 2.4G / USB 的连接方式，不是系统模式
+- 导出格式：`layers` 为 4 × 96 数组，按矩阵行优先（6 行 × 16 列），索引 = `row*16 + col`，空位 `KC_NO`
+- `vendorProductId` = 917516318 = `0x36B0301E`
+- 固件 `info.json` 里 `"mousekey": true`，所以鼠标键不用刷固件，改键位即可用
+- 鼠标速度 / 加速曲线 / 滚轮步进全是**编译期宏**，VIA 协议里没有对应通道，调不了
+
+## 当前键位
+
+### layer 1 · Mac 打字层
+- Caps 位 = `MT(MOD_LCTL, KC_CAPS)`，轻点 = Caps Lock（切中英），长按 = Ctrl
+- 底排 `⌥ ⌘ 空格 ⌘ ⌥` 保持出厂（已是 Mac 顺序）；右 `⌥` 留给 macOS 语音输入
+
+### layer 3 · Mac Fn 层
+| 按键 | 功能 | 出厂是 |
+|---|---|---|
+| `Fn+W / A / S / D` | ↑ ← ↓ → | 蓝牙2 / A / ↑ / D |
+| `Fn+Z` | **开 / 关鼠标层** | ← |
+| `Fn+Q` / `Fn+E` / `Fn+R` | 蓝牙通道1 / 通道3 / 2.4G | 同左 |
+| `Fn+,` / `Fn+.` | 上一个 / 下一个桌面 `LCTL(←/→)` | 背光亮度 |
+| `Fn+K` / `Fn+L` | 背光亮度 − / + | 灯光饱和度 |
+| `Fn+⌫` | Delete 前删除 | 背光开关 |
+| `Fn+P` | 背光开关 | `P` |
+| `Fn+空格` | **普通空格**（恢复出厂已拆除） | `QK_CLEAR_EEPROM` |
+
+放弃的：蓝牙通道 2、Mac Fn 层的灯光饱和度（VIA「灯光」页仍可调）。
+
+### layer 2 · 鼠标层（`Fn+Z` 进入，`Esc` 退出）
+| 键 | 功能 |
+|---|---|
+| `W A S D` | 光标 ↑ ← ↓ → |
+| `J / K / L` | 左键 / 中键 / 右键 |
+| `U / M` | 滚轮 ↑ / ↓ |
+| `;` / `'` | 按住 = 慢速 / 快速（`MS_ACCEL0/2`） |
+| `空格` | 左键（左拇指，配合 WASD 可单手拖拽） |
+| 其余 46 键 | `KC_TRNS` 透传，所以 Cmd / Shift / Ctrl 照常，Cmd+点击、Shift+滚轮横滚都可用 |
+
+代价：Windows 的 Fn 层没了（切到 Windows 模式时 Fn 层就是鼠标层）。
+
+## 换设备配对
+
+1. 先确认侧面拨钮在 **BT** 档
+2. 长按 `Fn+Q` 三秒，指示灯快闪
+3. 在新设备蓝牙列表选 `EPOMAKER Hack59-1`
+4. 指示灯常亮 = 配对成功
+
+短按 `Fn+Q` 是切回已配对的设备1；`Fn+R` 长按三秒是 2.4G 对码；`Fn+右⇧` 查电量。
+
+## 踩过的坑
+
+1. **别改 `via-keyboard-definition.json`** —— 那是键盘*定义*文件，只描述设备和物理布局，`layers` 字段根本不存在。键位在 VIA 导出的 `*.layout.json` 里。
+2. **VIA 的「保存 + 加载」不在设置页**，在「键位配置」标签的左侧菜单最下面。
+3. **改完必须按 `Fn+O`**，否则键盘停在 Windows 层，Mac 层的改动看不出来。
+4. **验证 Ctrl 不能用「Caps + 方向键」测** —— 这键盘出厂就没有方向键。用「按住 Caps + A，看光标跳不跳行首」。
+5. `MT(MOD_LCTL, KC_CAPS)` 这种写法 VIA 能吃；`LCTL_T(KC_CAPS)` 据社区反馈不行。
+6. macOS 对 Caps Lock 有内置延迟，mod-tap 的轻点理论上可能被吞（实测正常）。若失灵，对策是 Caps 位改纯 Ctrl，中英切换换成 `Ctrl+空格`。
+7. **鼠标层用 toggle 而不是 momentary 是对的**：QMK [#13762](https://github.com/qmk/qmk_firmware/issues/13762)，用 `MO` 承载鼠标层时松开触发键会清掉鼠标按键状态，拖拽会中途掉键。
+8. 已知 QMK 缺陷：滚轮容易一按连滚好几格（[#5690](https://github.com/qmk/qmk_firmware/issues/5690)）；老版本有「光标静止时点击不生效」（[#24455](https://github.com/qmk/qmk_firmware/issues/24455)）。
+
+## 变更历史
+
+- **2026-08-31**：加入鼠标层（`Fn+Z`）；方向键从 HHKB 的 `[;'/` 改到 `WASD`；`[;'/` 还原成灯光键；拆掉 `Fn+空格` 的恢复出厂
+- **2026-08-28**：Caps 位改 mod-tap 补回 Ctrl；方向键上 `[;'/`；`Fn+,/.` 切桌面；`Fn+⌫` 前删除；背光开关挪到 `Fn+P`
