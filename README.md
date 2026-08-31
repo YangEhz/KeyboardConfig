@@ -143,17 +143,24 @@ Chrome 装扩展。`f`/`F` 给链接铺标签，`j k` 滚动，`d u` 半页，`g
 | 其它 App 的按钮 | Shortcat |
 | 菜单里的命令 | `⌘⇧/` 或 Shortcat |
 | 文字光标移动 | 键盘 Fn 层 + `按住 Caps + A/E` |
-| **OpenAI Codex 桌面版** | **真实鼠标** |
+| **微信** | **真实鼠标** |
 
 ### 实测兼容性
 
-- ✅ **Xcode / VSCode / 飞书 / Chrome** —— Shortcat 都能正常铺标签。**Electron 应用只要接了 macOS 无障碍接口就没问题**，飞书和 VSCode 都接了（这推翻了"Electron 一定不行"的普遍预期）
-- ❌ **OpenAI Codex 桌面版** —— 整个窗口对无障碍 API 不可见，`AXRole` 都读不到（[openai/codex#25740](https://github.com/openai/codex/issues/25740)，至今 open；同帖报告 Claude 桌面版同病）
+本机实测于 2026-08-31：
+
+- ✅ **Xcode / VSCode / 飞书 / Chrome / Codex 桌面版** —— Shortcat 都能正常铺标签。**Electron 应用只要接了 macOS 无障碍接口就没问题**，飞书和 VSCode 都接了（这推翻了"Electron 一定不行"的普遍预期）
+- ❌ **微信 Mac 版** —— 铺不出标签。它用一整套自研渲染引擎（`andromeda` / `ilink*` framework + `libEGL`），界面不是标准 Cocoa 控件。虽然有开源项目能用 `AXUIElement` 读到微信里**写死 ID 的特定元素**，但那是定向脚本，和 hint 工具需要的"全窗口自动枚举"是两回事
 - ⚠️ 这类工具一律救不了的：**系统通知弹窗**、**拖拽操作**、Canvas 自绘的应用（Figma 这类）
+
+> 两条和网上资料不一致、以本机实测为准的结论：
+> 1. [openai/codex#25740](https://github.com/openai/codex/issues/25740) 报告 Codex 桌面版整个窗口对无障碍 API 不可见（issue 仍 open），**但本机实测可用** —— 可能已修复或版本差异
+> 2. 网上能查到"微信的 AX 树是通的"，那指的是定向脚本能读到特定元素，**不等于 hint 工具能用**
 
 
 ## 变更历史
 
+- **2026-08-31**：修正实测兼容性——Codex 桌面版实际可用，微信实际不可用（与网上资料相反，以本机实测为准）
 - **2026-08-31**：记录配套软件层（Shortcat + Vimium C + 系统原生），含实测兼容性
 - **2026-08-31**：Fn 层加入文本导航——`Fn+;/'` 按词跳、`Fn+[/]` 行首行尾（牺牲灯光色相与灯效速度）
 - **2026-08-31**：对调鼠标层 `U`/`M` 的滚轮键码，修正「自然滚动」导致的方向反转

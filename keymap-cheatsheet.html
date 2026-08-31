@@ -577,12 +577,12 @@
           <div class="line"><dt>网页里的链接和滚动</dt><dd><kbd>Vimium C</kbd></dd></div>
           <div class="line"><dt>其它 App 的按钮</dt><dd><kbd>Shortcat</kbd></dd></div>
           <div class="line"><dt>菜单里的命令</dt><dd><kbd>⌘⇧/</kbd><span class="plus">或</span><kbd>Shortcat</kbd></dd></div>
-          <div class="line"><dt>Codex 桌面版</dt><dd><kbd class="warn">用鼠标</kbd></dd></div>
+          <div class="line"><dt>微信</dt><dd><kbd class="warn">用鼠标</kbd></dd></div>
         </dl>
       </div>
 
     </div>
-    <p class="board-note calm"><strong>实测</strong>：Xcode / VSCode / 飞书 / Chrome 里 Shortcat 都能正常铺标签 —— Electron 应用只要接了 macOS 无障碍接口就没问题，飞书和 VSCode 都接了。<strong>唯一确认不可用的是 OpenAI Codex 桌面版</strong>，它整个窗口对无障碍 API 不可见（<code>openai/codex#25740</code>，至今未修）。另外系统通知弹窗和拖拽操作，这类工具一律救不了。</p>
+    <p class="board-note calm"><strong>实测（2026-08-31，本机）</strong>：Xcode / VSCode / 飞书 / Chrome / Codex 桌面版里 Shortcat 都能正常铺标签 —— Electron 应用只要接了 macOS 无障碍接口就没问题。<strong>唯一不行的是微信 Mac 版</strong>：它用一整套自研渲染引擎，界面不是标准控件，铺不出标签，老实用鼠标。另外系统通知弹窗和拖拽操作，这类工具一律救不了。</p>
   </section>
 
   <section class="sec">
