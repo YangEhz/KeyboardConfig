@@ -220,6 +220,7 @@
   }
   kbd.hold{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
   kbd.mo{background:var(--mouse-soft);border-color:var(--mouse);color:var(--mouse)}
+  kbd.warn{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
   .plus{color:var(--ink-3);font-size:11px}
 
   .safety{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
@@ -530,6 +531,58 @@
       </div>
 
     </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>软件层</h2>
+      <span>键盘管不到的地方，交给它们</span>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <h3>Shortcat · 全系统点击</h3>
+        <dl>
+          <div class="line"><dt>唤起</dt><dd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>space</kbd></dd></div>
+          <div class="line"><dt>直接打元素名字（模糊匹配）</dt><dd><kbd>发送</kbd><span class="plus">→</span><kbd>Enter</kbd></dd></div>
+          <div class="line"><dt>铺满标签（不知道打什么时）</dt><dd><kbd>⌥</kbd></dd></div>
+          <div class="line"><dt>单击 / 双击 / 右键</dt><dd><kbd>Enter</kbd><span class="plus">·</span><kbd>Enter Enter</kbd><span class="plus">·</span><kbd>⌃Enter</kbd></dd></div>
+          <div class="line"><dt>滚动</dt><dd><kbd>按住 space</kbd><span class="plus">+</span><kbd>方向键</kbd></dd></div>
+          <div class="line"><dt>也能搜菜单命令和窗口</dt><dd><kbd>打名字即可</kbd></dd></div>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>Vimium C · 只在网页内</h3>
+        <dl>
+          <div class="line"><dt>给链接铺标签（当前 / 新标签）</dt><dd><kbd>f</kbd><span class="plus">/</span><kbd>F</kbd></dd></div>
+          <div class="line"><dt>滚动 / 半页 / 到头尾</dt><dd><kbd>j k</kbd><span class="plus">·</span><kbd>d u</kbd><span class="plus">·</span><kbd>gg G</kbd></dd></div>
+          <div class="line"><dt>页内查找</dt><dd><kbd>/</kbd></dd></div>
+          <div class="line"><dt>新建 / 关闭 / 切标签页</dt><dd><kbd>t</kbd><span class="plus">·</span><kbd>x</kbd><span class="plus">·</span><kbd>J K</kbd></dd></div>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>macOS 原生 · 零成本</h3>
+        <dl>
+          <div class="line"><dt>搜当前 App 的菜单命令</dt><dd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>/</kbd></dd></div>
+          <div class="line"><dt>Tab 遍历所有控件</dt><dd><kbd>辅助功能 → 键盘</kbd></dd></div>
+          <div class="line"><dt>聚焦菜单栏 / Dock</dt><dd><kbd>⌃F2</kbd><span class="plus">/</span><kbd>⌃F3</kbd></dd></div>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>什么时候用哪个</h3>
+        <dl>
+          <div class="line"><dt>网页里的链接和滚动</dt><dd><kbd>Vimium C</kbd></dd></div>
+          <div class="line"><dt>其它 App 的按钮</dt><dd><kbd>Shortcat</kbd></dd></div>
+          <div class="line"><dt>菜单里的命令</dt><dd><kbd>⌘⇧/</kbd><span class="plus">或</span><kbd>Shortcat</kbd></dd></div>
+          <div class="line"><dt>Codex 桌面版</dt><dd><kbd class="warn">用鼠标</kbd></dd></div>
+        </dl>
+      </div>
+
+    </div>
+    <p class="board-note calm"><strong>实测</strong>：Xcode / VSCode / 飞书 / Chrome 里 Shortcat 都能正常铺标签 —— Electron 应用只要接了 macOS 无障碍接口就没问题，飞书和 VSCode 都接了。<strong>唯一确认不可用的是 OpenAI Codex 桌面版</strong>，它整个窗口对无障碍 API 不可见（<code>openai/codex#25740</code>，至今未修）。另外系统通知弹窗和拖拽操作，这类工具一律救不了。</p>
   </section>
 
   <section class="sec">
