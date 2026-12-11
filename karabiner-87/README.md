@@ -26,7 +26,7 @@ brew install --cask karabiner-elements
 ```
 左手（文字导航 + 双机）                右手（鼠标微调，手不离主区）
 1 回主机   2 去副机   3 唤醒副机       U 滚轮↑    I 光标↑    O 右键
-Q 按词←    W ↑        E 按词→         H 左键     J 光标←    K 光标↓   L 光标→
+Q 按词←    W ↑        E 按词→         H 左键     J 光标←    K 光标↓   L 光标→   ; 慢速精调
 A ←        S ↓        D →             M 滚轮↓
 Z 行首                C 行尾
 ```

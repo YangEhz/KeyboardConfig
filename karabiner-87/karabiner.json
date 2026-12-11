@@ -836,7 +836,7 @@
                 "to": [
                   {
                     "mouse_key": {
-                      "y": -1536
+                      "y": -4800
                     }
                   }
                 ]
@@ -870,7 +870,7 @@
                 "to": [
                   {
                     "mouse_key": {
-                      "y": 1536
+                      "y": 4800
                     }
                   }
                 ]
@@ -904,7 +904,7 @@
                 "to": [
                   {
                     "mouse_key": {
-                      "x": -1536
+                      "x": -4800
                     }
                   }
                 ]
@@ -938,7 +938,7 @@
                 "to": [
                   {
                     "mouse_key": {
-                      "x": 1536
+                      "x": 4800
                     }
                   }
                 ]
@@ -1071,6 +1071,40 @@
                   {
                     "mouse_key": {
                       "vertical_wheel": 32
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1204,
+                        "product_id": 16450
+                      }
+                    ]
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "nav_layer",
+                    "value": 1
+                  }
+                ],
+                "from": {
+                  "key_code": "semicolon",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "mouse_key": {
+                      "speed_multiplier": 0.25
                     }
                   }
                 ]
