@@ -1,6 +1,8 @@
 # 87 键有线键盘 · macOS Karabiner-Elements 配置
 
-适用于标准 Windows 87 键（TKL）有线键盘在 macOS 下使用（仅针对外接键盘 `vendor_id: 1204 / product_id: 16450` 生效，不影响 Mac 自带键盘）。
+适用于 **Windows 87 键（`1204 / 16450`）** 和 **罗技 K380 for Mac（`1133 / 45922`）**，不影响 MacBook 自带键盘。
+
+> 注：K380 for Mac 原生已是 Mac 底排，因此仅复用 **`Caps` 唯一功能层**，不启用空格长按 `Cmd` 和左侧 `Alt/Win` 互换。
 
 ## 换机一键安装
 

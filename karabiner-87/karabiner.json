@@ -67,6 +67,14 @@
               ]
             }
           ]
+        },
+        {
+          "identifiers": {
+            "is_keyboard": true,
+            "product_id": 45922,
+            "vendor_id": 1133
+          },
+          "ignore": false
         }
       ],
       "complex_modifications": {
@@ -394,7 +402,7 @@
             ]
           },
           {
-            "description": "87键：Caps 唯一功能层（短按切中英，长按：左手WASD文字导航 / 右手IJKL移光标+H左键+O右键+UM滚轮 / 1-2切机 / 3唤醒二号机）",
+            "description": "外接键盘(87键+K380)：Caps 唯一功能层（短按切中英，长按：左手WASD文字导航 / 右手IJKL移光标+H左键+O右键+UM滚轮 / 1-2切机 / 3唤醒二号机）",
             "manipulators": [
               {
                 "type": "basic",
@@ -405,6 +413,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   }
@@ -448,6 +460,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -480,6 +496,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -512,6 +532,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -544,6 +568,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -576,6 +604,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -611,6 +643,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -646,6 +682,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -681,6 +721,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -716,6 +760,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -750,6 +798,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -784,6 +836,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -816,6 +872,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -850,6 +910,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -884,6 +948,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -918,6 +986,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -952,6 +1024,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -984,6 +1060,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -1016,6 +1096,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -1050,6 +1134,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
@@ -1084,6 +1172,10 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
                       }
                     ]
                   },
