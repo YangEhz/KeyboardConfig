@@ -402,7 +402,7 @@
             ]
           },
           {
-            "description": "外接键盘(87键+K380)：Caps 唯一功能层（短按切中英，长按：左手WASD文字导航 / 右手IJKL移光标+H左键+O右键+UM滚轮 / 1-2切机 / 3唤醒二号机）",
+            "description": "外接键盘(87键+K380)：Caps 唯一功能层（短按切中英，长按：左手WASD文字导航 / 右手IJKL移光标+H左键+O右键+UN滚轮 / 1-2切机 / 3唤醒二号机）",
             "manipulators": [
               {
                 "type": "basic",
@@ -1148,7 +1148,7 @@
                   }
                 ],
                 "from": {
-                  "key_code": "m",
+                  "key_code": "n",
                   "modifiers": {
                     "optional": [
                       "any"
