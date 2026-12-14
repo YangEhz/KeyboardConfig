@@ -24,8 +24,8 @@ fi
 
 if [ -n "${ERHAO_HOST:-}" ]; then
   SSH_OPTS="-o BatchMode=yes -o ConnectTimeout=3 -o StrictHostKeyChecking=accept-new"
-  if ! /usr/bin/ssh $SSH_OPTS "$ERHAO_HOST" "/usr/bin/caffeinate -u -t 2" >/dev/null 2>&1; then
+  if ! /usr/bin/ssh $SSH_OPTS "$ERHAO_HOST" "nohup /usr/bin/caffeinate -u -d -t 60 >/dev/null 2>&1 </dev/null &" >/dev/null 2>&1; then
     /bin/sleep 1.5
-    /usr/bin/ssh $SSH_OPTS "$ERHAO_HOST" "/usr/bin/caffeinate -u -t 2" >/dev/null 2>&1 || true
+    /usr/bin/ssh $SSH_OPTS "$ERHAO_HOST" "nohup /usr/bin/caffeinate -u -d -t 60 >/dev/null 2>&1 </dev/null &" >/dev/null 2>&1 || true
   fi
 fi
