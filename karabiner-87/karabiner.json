@@ -113,6 +113,11 @@
                         "product_id": 16450
                       }
                     ]
+                  },
+                  {
+                    "type": "variable_unless",
+                    "name": "nav_layer",
+                    "value": 1
                   }
                 ],
                 "from": {
@@ -435,7 +440,7 @@
             ]
           },
           {
-            "description": "外接键盘(87键+K380+Air01)：Caps 唯一功能层（短按切中英，长按：`从二号机拉回，1/2/3直达左/中/右屏，4唤醒二号机，左手WASD文字导航，右手IJKL鼠标+H左键+O右键+UN滚轮+;慢速）",
+            "description": "外接键盘(87键+K380+Air01)：Caps 唯一功能层（短按切中英，长按：空格从二号机拉回，1/2/3直达左/中/右屏，4唤醒二号机，左手WASD文字导航，右手IJKL鼠标+H左键+O右键+UN滚轮+;慢速）",
             "manipulators": [
               {
                 "type": "basic",
@@ -1511,7 +1516,7 @@
                   }
                 ],
                 "from": {
-                  "key_code": "grave_accent_and_tilde",
+                  "key_code": "spacebar",
                   "modifiers": {
                     "optional": [
                       "any"
