@@ -75,6 +75,23 @@
             "vendor_id": 1133
           },
           "ignore": false
+        },
+        {
+          "identifiers": {
+            "is_keyboard": true,
+            "vendor_id": 12625,
+            "product_id": 20484,
+            "is_pointing_device": true
+          },
+          "ignore": false
+        },
+        {
+          "identifiers": {
+            "is_keyboard": true,
+            "vendor_id": 12625,
+            "product_id": 20482
+          },
+          "ignore": false
         }
       ],
       "complex_modifications": {
@@ -200,7 +217,7 @@
             ]
           },
           {
-            "description": "87键：Home/End 跳行首/行尾（支持 Shift 选区）",
+            "description": "外接键盘(87键+Air01)：Home/End 跳行首/行尾（支持 Shift 选区）",
             "manipulators": [
               {
                 "type": "basic",
@@ -211,6 +228,14 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   }
@@ -241,6 +266,14 @@
                       {
                         "vendor_id": 1204,
                         "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   }
@@ -402,7 +435,7 @@
             ]
           },
           {
-            "description": "外接键盘(87键+K380)：Caps 唯一功能层（短按切中英，长按：左手WASD文字导航 / 右手IJKL移光标+H左键+O右键+UN滚轮 / 1-2切机 / 3唤醒二号机）",
+            "description": "外接键盘(87键+K380+Air01)：Caps 唯一功能层（短按切中英，长按：1/2/3直达左/中/右屏，4唤醒二号机，左手WASD文字导航，右手IJKL鼠标+H左键+O右键+UN滚轮+;慢速）",
             "manipulators": [
               {
                 "type": "basic",
@@ -417,6 +450,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   }
@@ -464,6 +505,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -500,6 +549,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -536,6 +593,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -572,6 +637,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -608,6 +681,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -647,6 +728,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -686,6 +775,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -725,6 +822,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -764,118 +869,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
-                      }
-                    ]
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "nav_layer",
-                    "value": 1
-                  }
-                ],
-                "from": {
-                  "key_code": "1",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "mouse_key": {
-                      "x": -10000
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "basic",
-                "conditions": [
-                  {
-                    "type": "device_if",
-                    "identifiers": [
-                      {
-                        "vendor_id": 1204,
-                        "product_id": 16450
                       },
                       {
-                        "vendor_id": 1133,
-                        "product_id": 45922
-                      }
-                    ]
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "nav_layer",
-                    "value": 1
-                  }
-                ],
-                "from": {
-                  "key_code": "2",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "mouse_key": {
-                      "x": 10000
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "basic",
-                "conditions": [
-                  {
-                    "type": "device_if",
-                    "identifiers": [
-                      {
-                        "vendor_id": 1204,
-                        "product_id": 16450
+                        "vendor_id": 12625,
+                        "product_id": 20484
                       },
                       {
-                        "vendor_id": 1133,
-                        "product_id": 45922
-                      }
-                    ]
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "nav_layer",
-                    "value": 1
-                  }
-                ],
-                "from": {
-                  "key_code": "3",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "shell_command": "$HOME/.config/karabiner/wake-erhao.sh"
-                  }
-                ]
-              },
-              {
-                "type": "basic",
-                "conditions": [
-                  {
-                    "type": "device_if",
-                    "identifiers": [
-                      {
-                        "vendor_id": 1204,
-                        "product_id": 16450
-                      },
-                      {
-                        "vendor_id": 1133,
-                        "product_id": 45922
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -914,6 +915,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -952,6 +961,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -990,6 +1007,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -1028,6 +1053,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -1064,6 +1097,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -1100,6 +1141,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -1138,6 +1187,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -1176,6 +1233,14 @@
                       {
                         "vendor_id": 1133,
                         "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
                       }
                     ]
                   },
@@ -1198,6 +1263,220 @@
                     "mouse_key": {
                       "speed_multiplier": 0.25
                     }
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1204,
+                        "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
+                      }
+                    ]
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "nav_layer",
+                    "value": 1
+                  }
+                ],
+                "from": {
+                  "key_code": "1",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "software_function": {
+                      "set_mouse_cursor_position": {
+                        "x": "50%",
+                        "y": "50%",
+                        "screen": 1
+                      }
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "pointing_button": "button1"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1204,
+                        "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
+                      }
+                    ]
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "nav_layer",
+                    "value": 1
+                  }
+                ],
+                "from": {
+                  "key_code": "2",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "software_function": {
+                      "set_mouse_cursor_position": {
+                        "x": "50%",
+                        "y": "50%",
+                        "screen": 0
+                      }
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "pointing_button": "button1"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1204,
+                        "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
+                      }
+                    ]
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "nav_layer",
+                    "value": 1
+                  }
+                ],
+                "from": {
+                  "key_code": "3",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "software_function": {
+                      "set_mouse_cursor_position": {
+                        "x": "99%",
+                        "y": "50%",
+                        "screen": 0
+                      }
+                    }
+                  },
+                  {
+                    "mouse_key": {
+                      "x": 20000
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "pointing_button": "button1"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1204,
+                        "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
+                      }
+                    ]
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "nav_layer",
+                    "value": 1
+                  }
+                ],
+                "from": {
+                  "key_code": "4",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "shell_command": "$HOME/.config/karabiner/wake-erhao.sh"
                   }
                 ]
               }
