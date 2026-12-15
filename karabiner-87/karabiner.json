@@ -440,7 +440,7 @@
             ]
           },
           {
-            "description": "外接键盘(87键+K380+Air01)：Caps 唯一功能层（短按切中英，长按：空格从二号机拉回，1/2/3直达左/中/右屏，4唤醒二号机，左手WASD文字导航，右手IJKL鼠标+H左键+O右键+UN滚轮+;慢速）",
+            "description": "外接键盘(87键+K380+Air01)：Caps 唯一功能层（短按切中英，长按：空格从二号机拉回，1/2/3直达左/中/右屏，左手WASD文字导航，右手IJKL鼠标+H左键+O右键+UN滚轮+;慢速）",
             "manipulators": [
               {
                 "type": "basic",
@@ -1438,50 +1438,6 @@
                 "to_after_key_up": [
                   {
                     "pointing_button": "button1"
-                  }
-                ]
-              },
-              {
-                "type": "basic",
-                "conditions": [
-                  {
-                    "type": "device_if",
-                    "identifiers": [
-                      {
-                        "vendor_id": 1204,
-                        "product_id": 16450
-                      },
-                      {
-                        "vendor_id": 1133,
-                        "product_id": 45922
-                      },
-                      {
-                        "vendor_id": 12625,
-                        "product_id": 20484
-                      },
-                      {
-                        "vendor_id": 12625,
-                        "product_id": 20482
-                      }
-                    ]
-                  },
-                  {
-                    "type": "variable_if",
-                    "name": "nav_layer",
-                    "value": 1
-                  }
-                ],
-                "from": {
-                  "key_code": "4",
-                  "modifiers": {
-                    "optional": [
-                      "any"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "shell_command": "$HOME/.config/karabiner/wake-erhao.sh"
                   }
                 ]
               },
