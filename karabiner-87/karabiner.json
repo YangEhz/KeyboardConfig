@@ -435,7 +435,7 @@
             ]
           },
           {
-            "description": "外接键盘(87键+K380+Air01)：Caps 唯一功能层（短按切中英，长按：1/2/3直达左/中/右屏，4唤醒二号机，左手WASD文字导航，右手IJKL鼠标+H左键+O右键+UN滚轮+;慢速）",
+            "description": "外接键盘(87键+K380+Air01)：Caps 唯一功能层（短按切中英，长按：`从二号机拉回，1/2/3直达左/中/右屏，4唤醒二号机，左手WASD文字导航，右手IJKL鼠标+H左键+O右键+UN滚轮+;慢速）",
             "manipulators": [
               {
                 "type": "basic",
@@ -1479,6 +1479,57 @@
                     "shell_command": "$HOME/.config/karabiner/wake-erhao.sh"
                   }
                 ]
+              },
+              {
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 1204,
+                        "product_id": 16450
+                      },
+                      {
+                        "vendor_id": 1133,
+                        "product_id": 45922
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
+                      }
+                    ]
+                  },
+                  {
+                    "type": "variable_if",
+                    "name": "nav_layer",
+                    "value": 1
+                  }
+                ],
+                "from": {
+                  "key_code": "grave_accent_and_tilde",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "mouse_key": {
+                      "x": -30000
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "pointing_button": "button1"
+                  }
+                ]
               }
             ]
           },
@@ -1533,7 +1584,69 @@
                   }
                 ],
                 "from": {
+                  "key_code": "4",
+                  "modifiers": {
+                    "mandatory": [
+                      "command",
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "q",
+                    "modifiers": [
+                      "left_control",
+                      "left_command"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
+                      }
+                    ]
+                  }
+                ],
+                "from": {
                   "key_code": "insert"
+                },
+                "to": [
+                  {
+                    "shell_command": "$HOME/.config/karabiner/wake-erhao.sh"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "conditions": [
+                  {
+                    "type": "device_if",
+                    "identifiers": [
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20484
+                      },
+                      {
+                        "vendor_id": 12625,
+                        "product_id": 20482
+                      }
+                    ]
+                  }
+                ],
+                "from": {
+                  "key_code": "help"
                 },
                 "to": [
                   {
