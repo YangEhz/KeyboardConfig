@@ -1941,9 +1941,6 @@
                     }
                   },
                   {
-                    "key_code": "caps_lock"
-                  },
-                  {
                     "set_variable": {
                       "name": "nav_layer",
                       "value": 1
@@ -2000,13 +1997,17 @@
                 ],
                 "to_if_alone": [
                   {
-                    "key_code": "caps_lock"
-                  },
-                  {
                     "set_variable": {
                       "name": "caps_tap_window",
                       "value": 1
                     }
+                  }
+                ],
+                "to_if_held_down": [
+                  {
+                    "key_code": "left_command",
+                    "lazy": true,
+                    "halt": true
                   }
                 ],
                 "to_delayed_action": {
@@ -2016,6 +2017,9 @@
                         "name": "caps_tap_window",
                         "value": 0
                       }
+                    },
+                    {
+                      "key_code": "caps_lock"
                     }
                   ],
                   "to_if_canceled": [
@@ -2028,8 +2032,9 @@
                   ]
                 },
                 "parameters": {
-                  "basic.to_if_alone_timeout_milliseconds": 250,
-                  "basic.to_delayed_action_delay_milliseconds": 280
+                  "basic.to_if_alone_timeout_milliseconds": 220,
+                  "basic.to_if_held_down_threshold_milliseconds": 220,
+                  "basic.to_delayed_action_delay_milliseconds": 260
                 }
               },
               {
